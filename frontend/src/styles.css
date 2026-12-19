@@ -28,20 +28,12 @@ button { cursor: pointer; }
 .button-primary:hover { background: var(--purple-dark); }
 .button-outline { background: white; border: 1px solid #e4e3ef; color: #49465e; }
 .button-text { background: transparent; color: #74748a; }
-.full-width { width: 100%; margin-top: 21px; }
-
-.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 42%, #efedff 0, #f6f7fb 56%); }
-.login-card { background: #fff; width: min(100%, 410px); padding: 39px 40px 30px; border: 1px solid #eeedf4; border-radius: 17px; box-shadow: 0 18px 55px #35305c0d; }
-.login-card .brand { margin-bottom: 39px; }
-.login-card h1, .page-heading h1 { font: 700 28px "Manrope", sans-serif; letter-spacing: -.8px; margin: 0 0 7px; }
-.login-card > .muted, .page-heading .muted { font-size: 13px; margin: 0; }
-.login-card form { margin-top: 27px; }
+.page-heading h1 { font: 700 28px "Manrope", sans-serif; letter-spacing: -.8px; margin: 0 0 7px; }
+.page-heading .muted { font-size: 13px; margin: 0; }
 label { display: block; color: #45445a; font-size: 12px; font-weight: 600; margin-bottom: 7px; }
 input, textarea { width: 100%; border: 1px solid #e6e5ed; border-radius: 8px; background: white; color: #29283f; padding: 11px 12px; font-size: 13px; outline: 0; transition: border-color .15s, box-shadow .15s; }
 input:focus, textarea:focus { border-color: #9c91f1; box-shadow: 0 0 0 3px #6d5ce817; }
 input::placeholder, textarea::placeholder { color: #b0afbd; }
-.login-card input { margin-bottom: 17px; }
-.login-hint { color: #a09fad; font-size: 11px; text-align: center; margin: 23px 0 0; }
 .form-error { color: #c33c55; background: #fff1f2; border-radius: 7px; padding: 10px 12px; font-size: 12px; }
 
 .app-shell { display: flex; min-height: 100vh; }
@@ -51,12 +43,6 @@ input::placeholder, textarea::placeholder { color: #b0afbd; }
 .nav-link { border: 0; width: 100%; text-align: left; display: flex; align-items: center; gap: 11px; color: #77768a; background: transparent; border-radius: 8px; padding: 11px; font-size: 13px; margin-bottom: 4px; }
 .nav-link.active { background: #f0eeff; color: var(--purple); font-weight: 600; }
 .nav-icon { font-size: 17px; width: 18px; text-align: center; }
-.sidebar-bottom { margin-top: auto; border-top: 1px solid #f0eff4; padding: 17px 4px 0; display: flex; align-items: center; gap: 9px; }
-.user-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: #e48baa; font-size: 12px; font-weight: 700; }
-.user-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
-.user-info strong { overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
-.user-info span { font-size: 10px; color: #9c9baa; }
-.logout-button { border: 0; background: transparent; color: #858497; font-size: 16px; }
 .main-content { min-width: 0; flex: 1; }
 .topbar { height: 66px; padding: 0 43px; background: #fff; border-bottom: 1px solid #eeedf3; display: flex; align-items: center; justify-content: space-between; color: #625f76; font-size: 12px; }
 .breadcrumb { color: #a4a2b1; }
@@ -146,8 +132,6 @@ input::placeholder, textarea::placeholder { color: #b0afbd; }
   .sidebar .brand span, .nav-label, .nav-link:not(.active) { font-size: 0; }
   .nav-link { justify-content: center; padding: 11px 6px; }
   .nav-icon { font-size: 17px; }
-  .sidebar-bottom { justify-content: center; padding: 15px 0 0; }
-  .user-info, .logout-button { display: none; }
   .topbar { padding: 0 20px; }
   .page-content { padding: 29px 20px 45px; }
   .manage-table-head { display: none; }
@@ -158,7 +142,6 @@ input::placeholder, textarea::placeholder { color: #b0afbd; }
   .details-hero > .button { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
-  .login-card { padding: 29px 24px 24px; }
   .page-heading { align-items: flex-start; gap: 12px; }
   .page-heading h1 { font-size: 23px; }
   .page-heading > .button { padding: 10px; white-space: nowrap; font-size: 11px; }

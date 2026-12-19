@@ -11,56 +11,7 @@ function Logo({ small = false }) {
   );
 }
 
-function Login({ onLogin }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function submit(event) {
-    event.preventDefault();
-    setError("");
-    setLoading(true);
-    try {
-      const response = await fetch(`${API_URL}/api/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Unable to log in.");
-      onLogin(email);
-    } catch (requestError) {
-      setError(requestError.message || "Could not connect to Eventify.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <main className="login-page">
-      <section className="login-card">
-        <Logo />
-        <p className="eyebrow">YOUR EVENTS, IN ONE PLACE</p>
-        <h1>Welcome back</h1>
-        <p className="muted">Sign in to plan what brings people together.</p>
-        <form onSubmit={submit}>
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          <label htmlFor="password">Password</label>
-          <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-          {error && <p className="form-error" role="alert">{error}</p>}
-          <button className="button button-primary full-width" type="submit" disabled={loading}>
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
-        <p className="login-hint">Use the login details configured in the backend environment.</p>
-      </section>
-    </main>
-  );
-}
-
-function AppShell({ email, page, setPage, onLogout, children }) {
+function AppShell({ page, setPage, children }) {
   const pageNames = {
     dashboard: "Dashboard",
     create: "Create event",
@@ -82,11 +33,6 @@ function AppShell({ email, page, setPage, onLogout, children }) {
         <button className={`nav-link${page === "manage" || page === "details" ? " active" : ""}`} onClick={() => setPage("manage")}>
           <span className="nav-icon">⚙</span> Manage events
         </button>
-        <div className="sidebar-bottom">
-          <div className="user-avatar">{email.charAt(0).toUpperCase()}</div>
-          <div className="user-info"><strong>{email}</strong><span>Event planner</span></div>
-          <button className="logout-button" onClick={onLogout} aria-label="Sign out">↗</button>
-        </div>
       </aside>
       <main className="main-content">
         <header className="topbar"><span>Workspace <span className="breadcrumb">/ {pageNames[page]}</span></span><span className="topbar-dot">●</span></header>
@@ -365,12 +311,9 @@ function CreateEvent({ onCancel, onCreated }) {
 }
 
 export default function App() {
-  const [email, setEmail] = useState("");
   const [page, setPage] = useState("dashboard");
   const [refreshKey, setRefreshKey] = useState(0);
   const [selectedEvent, setSelectedEvent] = useState(null);
-
-  if (!email) return <Login onLogin={setEmail} />;
 
   function created() {
     setRefreshKey((key) => key + 1);
@@ -387,7 +330,7 @@ export default function App() {
   }
 
   return (
-    <AppShell email={email} page={page} setPage={setPage} onLogout={() => setEmail("")}>
+    <AppShell page={page} setPage={setPage}>
       {page === "dashboard" && <Dashboard onCreate={() => setPage("create")} onDetails={openDetails} refreshKey={refreshKey} />}
       {page === "create" && <CreateEvent onCancel={() => setPage("dashboard")} onCreated={created} />}
       {page === "manage" && <ManageEvents refreshKey={refreshKey} onDetails={openDetails} onChanged={changed} />}

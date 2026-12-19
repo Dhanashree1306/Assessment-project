@@ -11,14 +11,6 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-app.post("/api/login", (req, res) => {
-  const { email, password } = req.body || {};
-  if (email !== process.env.ADMIN_EMAIL || password !== process.env.ADMIN_PASSWORD) {
-    return res.status(401).json({ message: "Invalid email or password." });
-  }
-  return res.json({ email });
-});
-
 app.get("/api/events", async (_req, res, next) => {
   try {
     const events = await Event.find().sort({ date: 1 }).lean();
