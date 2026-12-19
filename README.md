@@ -92,4 +92,4 @@ I used **Code0** and **ChatGPT** while developing Eventify. Code0 was used mainl
 
 The included screenshots show the login screen, dashboard, create-event form, and manage-events screen running locally. The manage-events screenshot displays a saved event, demonstrating that the event appears in the interface. These screenshots do not, by themselves, verify every backend operation or deployment.
 
-> **Before submitting:** Review the Code0 task list above and edit any item that does not accurately reflect your own work. Add any specific checks you personally performed (for example, creating, editing, or deleting an event) only if you actually tested them.
+
