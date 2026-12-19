@@ -56,3 +56,40 @@ Eventify is a simple event-management app with a React frontend, an Express API,
 
 - Backend: `npm run dev` for development, `npm start` to start normally, `npm run check` for syntax checks.
 - Frontend: `npm run dev` for development, `npm run build` to create a production build, `npm run preview` to preview it.
+
+## Application screenshots
+
+The screenshots below show the application running locally.
+
+### Login page
+
+![Eventify login page](screenshots/login.png)
+
+### Dashboard
+
+![Eventify dashboard](screenshots/dashboard.png)
+
+### Create event form
+
+![Eventify create event form](screenshots/create-event.png)
+
+### Manage events
+
+![Eventify manage events](screenshots/manage-events.png)
+
+## AI-assisted development experience
+
+I used **Code0** and **ChatGPT** while developing Eventify. Code0 was used mainly to help design application pages and connect parts of the application. ChatGPT was also used as a development assistant. I reviewed the generated suggestions and integrated them into the project rather than treating AI output as a substitute for testing.
+
+### Specific Code0-assisted tasks
+
+1. **Page design:** Helped build and refine the login page layout and styling.
+2. **Dashboard and forms:** Helped design the event dashboard and create-event form interfaces.
+3. **Connecting pages:** Helped connect navigation between the dashboard, event creation, and event management views.
+4. **Application integration:** Assisted with connecting frontend interactions to the backend functionality.
+
+### Independent verification and outcome
+
+The included screenshots show the login screen, dashboard, create-event form, and manage-events screen running locally. The manage-events screenshot displays a saved event, demonstrating that the event appears in the interface. These screenshots do not, by themselves, verify every backend operation or deployment.
+
+> **Before submitting:** Review the Code0 task list above and edit any item that does not accurately reflect your own work. Add any specific checks you personally performed (for example, creating, editing, or deleting an event) only if you actually tested them.
